@@ -1,0 +1,24 @@
+# Build output and local archives
+[Bb]in/
+[Oo]bj/
+/builds/
+/*.zip
+
+# Local working files and IDE state
+/local/
+.vs/
+.idea/
+*.user
+*.suo
+
+# Installed binaries, settings, and game data
+*.dll
+*.pdb
+*.cfg
+note-scores.json
+latest-records.json
+nijiiro-best-scores-v1.json
+
+# Windows file metadata
+Thumbs.db
+Desktop.ini

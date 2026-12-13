@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version Condition="'$(Version)' == ''">1.0.10</Version>
+    <Authors>SMNA</Authors>
+    <Company>SMNA</Company>
+    <Product>Nijiiro Score Mod</Product>
+    <Description>Nijiiro-style scoring for Taiko no Tatsujin: Rhythm Festival</Description>
+    <CoreDir>$(GameDir)\BepInEx\core</CoreDir>
+    <InteropDir>$(GameDir)\BepInEx\interop</InteropDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="Author" Value="SMNA" />
+    <EmbeddedResource Include="Resources\scoreboard.png" LogicalName="NijiiroScoreMod.ScoreRank.png" />
+    <EmbeddedResource Include="Resources\dashboard.png" LogicalName="NijiiroScoreMod.dashboard.png" />
+    <EmbeddedResource Include="Resources\NijiiroScoreIcon.png" LogicalName="NijiiroScoreMod.NijiiroScoreIcon.png" />
+    <Reference Include="0Harmony" HintPath="$(CoreDir)\0Harmony.dll" Private="false" />
+    <Reference Include="BepInEx.Core" HintPath="$(CoreDir)\BepInEx.Core.dll" Private="false" />
+    <Reference Include="BepInEx.Unity.IL2CPP" HintPath="$(CoreDir)\BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="Il2CppInterop.Runtime" HintPath="$(CoreDir)\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="MonoMod.RuntimeDetour" HintPath="$(CoreDir)\MonoMod.RuntimeDetour.dll" Private="false" />
+    <Reference Include="Assembly-CSharp" HintPath="$(InteropDir)\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="Il2Cppmscorlib" HintPath="$(InteropDir)\Il2Cppmscorlib.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(InteropDir)\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UIModule" HintPath="$(InteropDir)\UnityEngine.UIModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UI" HintPath="$(InteropDir)\UnityEngine.UI.dll" Private="false" />
+    <Reference Include="UnityEngine.ImageConversionModule" HintPath="$(InteropDir)\UnityEngine.ImageConversionModule.dll" Private="false" />
+    <Reference Include="Unity.TextMeshPro" HintPath="$(InteropDir)\Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="UnityEngine.TextCoreFontEngineModule" HintPath="$(InteropDir)\UnityEngine.TextCoreFontEngineModule.dll" Private="false" />
+    <Reference Include="UnityEngine.TextCoreTextEngineModule" HintPath="$(InteropDir)\UnityEngine.TextCoreTextEngineModule.dll" Private="false" />
+    <Reference Include="UniTask" HintPath="$(InteropDir)\UniTask.dll" Private="false" />
+    <Reference Include="DOTween" HintPath="$(InteropDir)\DOTween.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="GeneratePluginVersion" BeforeTargets="CoreCompile">
+    <Error Condition="!Exists('$(InteropDir)\Assembly-CSharp.dll')" Text="Set GameDir to the RF install with BepInEx interop assemblies." />
+    <WriteLinesToFile File="$(IntermediateOutputPath)PluginVersion.g.cs"
+      Lines="namespace NijiiroScoreMod { internal static class PluginVersion { internal const string Value = &quot;$(Version)&quot;%3B } }"
+      Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <Compile Include="$(IntermediateOutputPath)PluginVersion.g.cs" />
+    </ItemGroup>
+  </Target>
+</Project>
