@@ -29,7 +29,7 @@ Steam판 **태고의 달인 쿵딱! 원더풀 페스티벌**용 니지이로 배
 
 ### 니지이로 스코어 모드
 - 니지이로 점수체계는 오프라인, 1인 연주에서만 적용 가능.
-- 니지이로 모드에서 곡 선택창의 오니·우라 대시보드 표시.
+- 니지이로 모드에서 곡 선택창의 동더히로바 대시보드 표시.
 - 곡 선택 창의 개별 곡 마이 베스트 대시보드에 스코어 랭크 아이콘도 표시.
 
   ![곡 선택창의 오니·우라 대시보드와 마이 베스트 랭크](docs/images/song-selection.png)
@@ -46,7 +46,7 @@ Steam판 **태고의 달인 쿵딱! 원더풀 페스티벌**용 니지이로 배
 
   ![플레이 결과창의 왕관과 스코어 랭크](docs/images/results.png)
 
-- 스코어 옵션의 니지이로 이름과 설명은 게임 언어에 맞춰 표시. 한국어, 영어, 일본어, 중국어 번체·간체, 프랑스어, 이탈리아어, 독일어, 스페인어 지원.
+- 스코어 옵션의 니지이로 이름과 설명은 게임 언어에 맞춰 표시.
 
 ### 니지이로 스코어 모드: 배점과 기록
 - 니지이로에서는 얼쑤에 노트 단가를 계산하여 적용하고, 좋다는 단가의 절반을 10점 단위로 내림. 작은 노트와 큰 노트의 단가는 동일.
@@ -73,7 +73,17 @@ Steam판 **태고의 달인 쿵딱! 원더풀 페스티벌**용 니지이로 배
 | Dashboard | `Enabled` | `true` | 곡 선택에 랭크·왕관 대시보드 표시 |
 | Diagnostics | `LogEndCounters` | `true` | 점수 및 타격 집계를 `BepInEx/LogOutput.log`에 기록 |
 
-TnTRFMod와 같이 쓸 경우, 큰 음표 한쪽 입력을 니지이로 모드에만 적용하려면 TnTRFMod의 `EnableBetterBigHitPatch`를 `false`로 설정. 연주 중 랭크 아이콘의 중복을 피하려면 TnTRFMod의 `EnableScoreRankIcon`도 `false`로 설정.
+
+### TnTRFMod와 함께 사용할 때
+
+아래 니지이로 옵션을 켰다면 게임 설치 폴더의 `TnTRFMod/config.toml`에서 대응하는 `[General]` 옵션을 `false`로 설정한 뒤 게임을 다시 실행.
+
+| Nijiiro Score Mod에서 활성화 | TnTRFMod에서 비활성화 | 이유 |
+| --- | --- | --- |
+| `[Scoring] SingleHitBigNotes = true` | `EnableBetterBigHitPatch = false` | 큰 음표를 한쪽 입력으로 처리하는 동작이 겹침. TnTRFMod 쪽을 끄면 니지이로 연주에서만 적용. |
+| `[Rank] ShowDuringPlay = true` | `EnableScoreRankIcon = false` | 두 모드가 연주 중 랭크 아이콘을 동시에 표시할 수 있음. |
+
+`[Dashboard] Enabled`는 곡 선택창 대시보드 설정입니다. TnTRFMod의 연주 중 명중률 패널(`EnableHitStatsPanelPatch`)은 두 옵션과 별개로 함께 사용 가능.
 
 ## 소스에서 빌드
 

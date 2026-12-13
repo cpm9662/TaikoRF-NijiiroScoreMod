@@ -23,14 +23,14 @@ The mod creates `BepInEx/config/com.RF.NijiiroScore.cfg`. On first launch, it im
 
   ![Nijiiro score setting in Play Options](docs/images/play-options.png)
 
-- Normal, Shinuchi, and Nijiiro keep separate scores and share crown records.
-- The **My Best** dashboard in song selection stays on the selected mode. Difficulty selection shows that mode’s best score and judgment counts.
+- Normal, Shinuchi, and Nijiiro **keep separate scores** and share crown records.
+- The **My Best dashboard** in song selection stays on the selected mode. Difficulty selection shows that mode’s best score and judgment counts.
 - The personal-best alert compares your current score with the best for the selected mode.
 
 ### Nijiiro mode
 
 - Nijiiro scoring is available in offline single-player play.
-- In Nijiiro mode, song selection shows the Oni and Ura dashboard and a score-rank icon in the selected song’s **My Best** panel.
+- In Nijiiro mode, song selection shows the **Donder-hiroba dashboard** and a **score-rank icon** in the selected song’s My Best panel.
 
   ![Oni and Ura dashboard and My Best rank in song selection](docs/images/song-selection.png)
 
@@ -46,8 +46,7 @@ The mod creates `BepInEx/config/com.RF.NijiiroScore.cfg`. On first launch, it im
 
   ![Crown and score rank on the results screen](docs/images/results.png)
 
-- The Nijiiro option name and description follow the game language. Supported languages include Korean, English, Japanese, Traditional and Simplified Chinese, French, Italian, German, and Spanish.
-
+- The Nijiiro option name and description follow the game language. Supported languages include all of official languages.
 ### Nijiiro scoring and records
 
 - In Nijiiro mode, a Good judgment earns the full calculated note value. An OK judgment earns half, rounded down to a multiple of ten. Small and big notes use the same note value.
@@ -73,7 +72,16 @@ The mod creates `BepInEx/config/com.RF.NijiiroScore.cfg`. On first launch, it im
 | Dashboard | `Enabled` | `true` | Shows the rank and crown dashboard in song selection. |
 | Diagnostics | `LogEndCounters` | `true` | Logs scoring and hit counts to `BepInEx/LogOutput.log`. |
 
-If you also use TnTRFMod, set `EnableBetterBigHitPatch` to `false` to keep single-side big-note hits specific to Nijiiro. Set `EnableScoreRankIcon` to `false` to avoid duplicate rank icons during play.
+### Using TnTRFMod alongside this mod
+
+For each Nijiiro option you enable below, set the corresponding `[General]` option to `false` in `TnTRFMod/config.toml` under the game installation folder, then restart the game.
+
+| Enable in Nijiiro Score Mod | Disable in TnTRFMod | Why |
+| --- | --- | --- |
+| `[Scoring] SingleHitBigNotes = true` | `EnableBetterBigHitPatch = false` | Both options let a single-side hit count for a big note. Disabling the TnTRFMod option limits this behavior to Nijiiro play. |
+| `[Rank] ShowDuringPlay = true` | `EnableScoreRankIcon = false` | Both mods can display a score-rank icon during play. |
+
+`[Dashboard] Enabled` controls the song-selection dashboard. TnTRFMod’s in-play hit stats panel (`EnableHitStatsPanelPatch`) can be used alongside both options.
 
 ## Build from source
 
