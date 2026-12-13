@@ -80,7 +80,7 @@ If you also use TnTRFMod, set `EnableBetterBigHitPatch` to `false` to keep singl
 From the repository root, use PowerShell and the .NET 6 SDK. Point `GameDir` at a local game installation containing `BepInEx/core` and `BepInEx/interop`.
 
 ```powershell
-.\Build.ps1 -GameDir 'C:\path\to\Taiko no Tatsujin Rhythm Festival' -Version 1.0.10
+.\Build.ps1 -GameDir 'C:\path\to\Taiko no Tatsujin Rhythm Festival' -Version 1.0.0
 ```
 
 The command above saves `builds/v1.0.10/NijiiroScoreMod-v1.0.10.dll`. If `-Version` is omitted, a fresh checkout uses the version in `src/NijiiroScoreMod.csproj`. If the latest archived build is at that version or newer, the script increments its patch version. The source includes the required UI images and references game and BepInEx assemblies from the local installation.

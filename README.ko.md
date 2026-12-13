@@ -80,7 +80,7 @@ TnTRFMod와 같이 쓸 경우, 큰 음표 한쪽 입력을 니지이로 모드�
 저장소 루트에서 PowerShell과 .NET 6 SDK 사용. `GameDir`에 `BepInEx/core`와 `BepInEx/interop`가 있는 게임 설치 경로를 지정.
 
 ```powershell
-.\Build.ps1 -GameDir 'C:\path\to\Taiko no Tatsujin Rhythm Festival' -Version 1.0.10
+.\Build.ps1 -GameDir 'C:\path\to\Taiko no Tatsujin Rhythm Festival' -Version 1.0.0
 ```
 
 위 명령의 결과물은 `builds/v1.0.10/NijiiroScoreMod-v1.0.10.dll`에 저장. `-Version`을 생략하면 새 체크아웃에서는 `src/NijiiroScoreMod.csproj`의 버전을 사용. 보관된 최신 빌드가 그 버전 이상이면 빌드의 패치 번호를 올려 저장. 필요한 UI 이미지는 소스에 포함되며, 게임 및 BepInEx 어셈블리는 로컬 설치본을 참조.
