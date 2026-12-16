@@ -128,6 +128,7 @@ public sealed class Plugin : BasePlugin
     {
         harmony.UnpatchSelf();
         SongBoardRanks.Clear();
+        SongCardRanks.Clear();
         ScoreOptionMenu.Release();
         if (scoreIconWatcher != null)
             UnityEngine.Object.Destroy(scoreIconWatcher);
@@ -516,15 +517,36 @@ public sealed class Plugin : BasePlugin
                 instance.EndRankDisplay();
                 return;
             }
-            if (instance.gameplayRanks && !active.RankDisplayFailed && active.RankReference > 0)
+        }
+    }
+
+    [HarmonyPatch(typeof(EnsoGameManager), nameof(EnsoGameManager.Update))]
+    private static class UpdateGameplayRank
+    {
+        private static void Postfix(EnsoGameManager __instance)
+        {
+            if (!instance.gameplayRanks || instance.run is not { Failed: false, RankDisplayFailed: false } active ||
+                active.Manager != __instance.Pointer || active.RankReference <= 0)
+                return;
+            if (__instance.state is not (EnsoGameManager.State.Exec or EnsoGameManager.State.ToResult))
             {
-                try { (active.RankDisplay ??= new GameplayRankDisplay(instance.Badges)).Update(active.Score, active.RankReference); }
-                catch (Exception error)
-                {
-                    active.RankDisplayFailed = true;
-                    instance.EndRankDisplay();
-                    instance.Log.LogWarning($"Could not show the Nijiiro gameplay rank: {error.Message}");
-                }
+                instance.EndRankDisplay();
+                return;
+            }
+            if (__instance.ensoParam is not { IsPause: false, IsSystemPause: false } ||
+                __instance.graphicManager is not { } graphics)
+                return;
+
+            try
+            {
+                (active.RankDisplay ??= new GameplayRankDisplay(instance.Badges))
+                    .Update(graphics, active.Score, active.RankReference);
+            }
+            catch (Exception error)
+            {
+                active.RankDisplayFailed = true;
+                instance.EndRankDisplay();
+                instance.Log.LogWarning($"Could not show the Nijiiro gameplay rank: {error.Message}");
             }
         }
     }
@@ -670,7 +692,6 @@ public sealed class Plugin : BasePlugin
             if (instance.run is not { Failed: false, Finalized: false } active || active.Manager != __instance.Pointer)
                 return;
             active.Finalized = true;
-            instance.EndRankDisplay();
             try
             {
                 var finalFrame = __instance.ensoParam.GetFrameResults();

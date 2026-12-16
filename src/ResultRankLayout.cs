@@ -166,8 +166,11 @@ public sealed class ResultRankLayoutWatcher : MonoBehaviour
                 crownImages = icon!.GetComponentsInChildren<Image>(true).ToArray();
                 crownSprites = icon.GetComponentsInChildren<SpriteRenderer>(true).ToArray();
             }
-            // Use the results canvas as the reference for the badge's original display size.
-            badge.rectTransform.SetParent(main, false);
+            // Share the Crown group's animated visibility and opacity when there is a crown.
+            var crownMain = result.crownMain?.transform;
+            var badgeParent = followsCrown && crownMain && icon!.IsChildOf(crownMain)
+                ? crownMain : main;
+            badge.rectTransform.SetParent(badgeParent, false);
             badge.preserveAspect = true;
             badge.raycastTarget = false;
             enabled = true;
@@ -226,8 +229,16 @@ public sealed class ResultRankLayoutWatcher : MonoBehaviour
             var badgeOffset = new Vector3(BadgeOffset, -(IconDrop + BadgeDrop), 0f);
             var badgeCenter = center + canvas.TransformVector(badgeOffset * unit);
             var parent = badgeRect.parent;
-            float width = parent.InverseTransformVector(canvas.TransformVector(Vector3.right * (BadgeSize * unit))).magnitude;
-            float height = parent.InverseTransformVector(canvas.TransformVector(Vector3.up * (BadgeSize * unit))).magnitude;
+            var badgeSize = Vector2.one * (BadgeSize * unit);
+            if (followsCrown)
+            {
+                // Read the native pose before applying the mod's crown layout.
+                var main = player.resultMain.transform;
+                badgeSize.x *= main.InverseTransformVector(crown.TransformVector(Vector3.right)).magnitude;
+                badgeSize.y *= main.InverseTransformVector(crown.TransformVector(Vector3.up)).magnitude;
+            }
+            float width = parent.InverseTransformVector(canvas.TransformVector(Vector3.right * badgeSize.x)).magnitude;
+            float height = parent.InverseTransformVector(canvas.TransformVector(Vector3.up * badgeSize.y)).magnitude;
             foreach (var placement in placements)
                 if (!placement.IsLabel)
                     placement.Apply(center, shift);
@@ -243,8 +254,8 @@ public sealed class ResultRankLayoutWatcher : MonoBehaviour
             color.a = followsCrown ? CrownOpacity() : 1f;
             badge.color = color;
             badge.enabled = badge.sprite != null && (!followsCrown || crownRevealed);
-            badgeRect.position = badgeCenter;
             badgeRect.sizeDelta = new Vector2(width, height);
+            badgeRect.position = badgeCenter;
         }
         catch (Exception error)
         {

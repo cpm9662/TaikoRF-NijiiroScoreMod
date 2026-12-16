@@ -319,6 +319,7 @@ internal static unsafe class ScoreOptionMenu
             {
                 enabled.Value = savedMode == SongScoreMode.Nijiiro;
                 SongBoardRanks.Refresh(savedMode);
+                SongCardRanks.Refresh();
                 DifficultyBest.Refresh();
                 log.LogInfo($"Saved score choice: {savedMode}.");
             }

@@ -15,6 +15,15 @@ Nijiiro-style scoring for the Steam version of **Taiko no Tatsujin: Rhythm Festi
 
 The mod creates `BepInEx/config/com.RF.NijiiroScore.cfg`. On first launch, it imports settings if the new config is missing and exactly one older config is found.
 
+## What's new in v1.0.1
+
+### New feature
+- The selected song card now shows each difficulty's best Nijiiro score rank icon below the crown icon.
+
+### Bug fix
+- Fixed gameplay rank icons appearing over the pause menu. Rank animations pause with the game.
+- Fixed the results rank icon's reveal animation so it scales and fades with the crown on runs that award one.
+
 ## In-game behavior
 
 ### All score modes
@@ -34,6 +43,7 @@ The mod creates `BepInEx/config/com.RF.NijiiroScore.cfg`. On first launch, it im
 
   ![Oni and Ura dashboard and My Best rank in song selection](docs/images/song-selection.png)
 
+- On the selected song card, each difficulty with a ranked Nijiiro best score shows a rank icon below its 1P crown, at the same size as the crown. In local 2P, that space is reserved for the second player's crown.
 - Difficulty selection shows a score-rank icon next to the best score details.
 
   ![Best score details and rank in difficulty selection](docs/images/difficulty-selection.png)
@@ -53,8 +63,8 @@ The mod creates `BepInEx/config/com.RF.NijiiroScore.cfg`. On first launch, it im
 - With `SingleHitBigNotes` enabled, a single-side strike counts for a big note during Nijiiro play.
 - Scoring hits on drumrolls, balloons, and kusudamas earn 100 points each. Combo, Go-Go Time, and balloon completion award zero bonus points.
 - The mod estimates the note value and rank reference from the chart, using 17 hits per second for yellow drumrolls. To override a song’s note value, edit `BepInEx/plugins/NijiiroScoreMod/note-scores.json`. Difficulty keys are `Easy`, `Normal`, `Hard`, `Oni`, and `Ura`.
-- For balloons and kusudamas, the estimate uses the lower of the required hit count and the time-based estimate. To calculate the time-based estimate, add one twelfth of a beat to the hit window, divide by 25 ms, and round to the nearest integer. This follows the balloon estimate in [RF.NijiiroScoring](https://github.com/Deathbloodjr/RF.NijiiroScoring).
-- Rank icons use 50, 60, 70, 80, 90, 95, and 100 percent of the reference score. They appear during play, in My Best, and on the results screen.
+- For balloons and kusudamas, the estimate uses the lower of the required hit count and the time-based estimate. To calculate the time-based estimate, add one twelfth of a beat to the hit window, divide by 25 ms, and round to the nearest integer.
+- Rank icons use 50, 60, 70, 80, 90, 95, and 100 percent of the reference score. They appear in song selection and My Best, during play, and on the results screen.
 
 ## Saved records
 
@@ -88,13 +98,17 @@ For each Nijiiro option you enable below, set the corresponding `[General]` opti
 From the repository root, use PowerShell and the .NET 6 SDK. Point `GameDir` at a local game installation containing `BepInEx/core` and `BepInEx/interop`.
 
 ```powershell
-.\Build.ps1 -GameDir 'C:\path\to\Taiko no Tatsujin Rhythm Festival' -Version 1.0.0
+.\Build.ps1 -GameDir 'C:\path\to\Taiko no Tatsujin Rhythm Festival' -Version 1.0.1
 ```
 
-The command above saves `builds/v1.0.10/NijiiroScoreMod-v1.0.10.dll`. If `-Version` is omitted, a fresh checkout uses the version in `src/NijiiroScoreMod.csproj`. If the latest archived build is at that version or newer, the script increments its patch version. The source includes the required UI images and references game and BepInEx assemblies from the local installation.
+The command above saves `builds/v1.0.1/NijiiroScoreMod-v1.0.1.dll`. If `-Version` is omitted, a fresh checkout uses the version in `src/NijiiroScoreMod.csproj`. If the latest archived build is at that version or newer, the script increments its patch version. The source includes the required UI images and references game and BepInEx assemblies from the local installation.
 
 ## Repository layout
 
 - [src/](src/) C# source and project file
 - [src/Resources/](src/Resources/) UI images embedded in the DLL
 - [docs/images/](docs/images/) README screenshots
+
+
+## AI-Assisted Development
+This mod was developed with the assistance of generative AI (OpenAI Codex)

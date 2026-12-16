@@ -16,7 +16,17 @@ Steam판 **태고의 달인 쿵딱! 원더풀 페스티벌**용 니지이로 배
 설정 파일은 `BepInEx/config/com.RF.NijiiroScore.cfg`에 생성. 새 설정 파일이 없고 이전 설정 파일이 한 개 있으면 기존 설정을 가져옴.
 
 
+## v1.0.1 변경 사항
+
+### 기능 추가
+- 곡 선택창에서, 난이도별 니지이로 최고기록의 스코어 랭크 아이콘을 왕관 아래에 표시.
+
+### 버그 수정
+- 연주 중 스코어 랭크 아이콘이 일시정지 메뉴 위에 표시되던 문제 수정. 일시정지 중에는 랭크 애니메이션도 정지.
+- 왕관을 획득한 결과 화면에서 스코어 랭크 아이콘의 크기와 투명도가 왕관 등장 애니메이션에 맞춰 변하도록 수정.
+
 ## 인게임 구현
+
 ### 공통 사항
 - 난이도 선택 창 - 연주 옵션 창에서 기본/진타/니지이로 연주 옵션을 변경 가능.
 
@@ -34,6 +44,7 @@ Steam판 **태고의 달인 쿵딱! 원더풀 페스티벌**용 니지이로 배
 
   ![곡 선택창의 오니·우라 대시보드와 마이 베스트 랭크](docs/images/song-selection.png)
 
+- 중앙 곡 카드에서 랭크를 달성한 난이도는 1P 왕관 바로 아래에 같은 크기의 스코어 랭크 아이콘을 표시. 로컬 2인 플레이에서는 해당 자리를 2P 왕관에 사용.
 - 난이도 선택창에서 베스트 스코어 세부 내역에 스코어 랭크 아이콘 표시.
 
   ![난이도 선택창의 최고점 상세 내역과 랭크](docs/images/difficulty-selection.png)
@@ -53,8 +64,8 @@ Steam판 **태고의 달인 쿵딱! 원더풀 페스티벌**용 니지이로 배
 - `SingleHitBigNotes`가 켜져 있으면 큰 음표를 한쪽 입력으로 처리 가능(스코어 모드:니지이로에서만 적용).
 - 점수가 붙는 연타·풍선·쿠스다마 타격은 타당 100점. 콤보·고고타임·풍선 완파 가산점은 0점.
 - 노트 단가와 랭크 기준점은 채보에서 추정하며, 노란 연타는 초당 17타를 기준으로 계산. 값에 오류가 있는 곡은 `BepInEx/plugins/NijiiroScoreMod/note-scores.json`으로 직접 지정 가능. 난이도 키는 `Easy`, `Normal`, `Hard`, `Oni`, `Ura`.
-- 풍선·쿠스다마의 예상 타수는 요구 타수와 시간으로 추정한 타수 중 작은 값. 시간 기준 타수는 입력 시간에 12분의 1박을 더하고 25ms로 나눈 뒤 반올림. [RF.NijiiroScoring](https://github.com/Deathbloodjr/RF.NijiiroScoring)의 풍선 추정 방식을 적용.
-- 랭크 아이콘의 기준은 기준점의 50·60·70·80·90·95·100%. 연주 중과 마이 베스트, 결과창에 표시.
+- 풍선·쿠스다마의 예상 타수는 요구 타수와 시간으로 추정한 타수 중 작은 값. 시간 기준 타수는 입력 시간에 12분의 1박을 더하고 25ms로 나눈 뒤 반올림. 
+- 랭크 아이콘의 기준은 기준점의 50·60·70·80·90·95·100%. 곡 선택창과 마이 베스트, 연주 화면, 결과창에 표시.
 
 
 ## 저장 데이터 관리
@@ -90,13 +101,17 @@ Steam판 **태고의 달인 쿵딱! 원더풀 페스티벌**용 니지이로 배
 저장소 루트에서 PowerShell과 .NET 6 SDK 사용. `GameDir`에 `BepInEx/core`와 `BepInEx/interop`가 있는 게임 설치 경로를 지정.
 
 ```powershell
-.\Build.ps1 -GameDir 'C:\path\to\Taiko no Tatsujin Rhythm Festival' -Version 1.0.0
+.\Build.ps1 -GameDir 'C:\path\to\Taiko no Tatsujin Rhythm Festival' -Version 1.0.1
 ```
 
-위 명령의 결과물은 `builds/v1.0.10/NijiiroScoreMod-v1.0.10.dll`에 저장. `-Version`을 생략하면 새 체크아웃에서는 `src/NijiiroScoreMod.csproj`의 버전을 사용. 보관된 최신 빌드가 그 버전 이상이면 빌드의 패치 번호를 올려 저장. 필요한 UI 이미지는 소스에 포함되며, 게임 및 BepInEx 어셈블리는 로컬 설치본을 참조.
+위 명령의 결과물은 `builds/v1.0.1/NijiiroScoreMod-v1.0.1.dll`에 저장. `-Version`을 생략하면 새 체크아웃에서는 `src/NijiiroScoreMod.csproj`의 버전을 사용. 보관된 최신 빌드가 그 버전 이상이면 빌드의 패치 번호를 올려 저장. 필요한 UI 이미지는 소스에 포함되며, 게임 및 BepInEx 어셈블리는 로컬 설치본을 참조.
 
 ## 저장소 구조
 
 - [src/](src/) C# 소스와 프로젝트 파일
 - [src/Resources/](src/Resources/) DLL에 포함되는 UI 이미지
 - [docs/images/](docs/images/) README에 표시되는 스크린샷
+
+
+## AI 활용 안내
+본 프로젝트는 생성형 AI(OpenAI Codex)의 도움을 받아 개발되었음.
