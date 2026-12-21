@@ -4,7 +4,7 @@
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version Condition="'$(Version)' == ''">1.0.1</Version>
+    <Version Condition="'$(Version)' == ''">1.0.2</Version>
     <Authors>SMNA</Authors>
     <Company>SMNA</Company>
     <Product>Nijiiro Score Mod</Product>

@@ -4,6 +4,24 @@
 
 Steam판 **태고의 달인 쿵딱! 원더풀 페스티벌**용 니지이로 배점 모드.
 
+# 패치 노트
+
+## v1.0.2 변경 사항
+
+### 버그 수정
+- 결과 화면의 애니메이션을 건너뛸 때 스코어가 두 번 표시되던 문제 수정. 기존 다국어 스코어 라벨을 유지하고, 게임 자체의 점수 표시 기능으로 니지이로 점수를 표시.
+
+## v1.0.1 변경 사항
+
+### 기능 추가
+- 곡 선택창에서, 난이도별 니지이로 최고기록의 스코어 랭크 아이콘을 왕관 아래에 표시.
+
+### 버그 수정
+- 연주 중 스코어 랭크 아이콘이 일시정지 메뉴 위에 표시되던 문제 수정. 일시정지 중에는 랭크 애니메이션도 정지.
+- 왕관을 획득한 결과 화면에서 스코어 랭크 아이콘의 크기와 투명도가 왕관 등장 애니메이션에 맞춰 변하도록 수정.
+
+
+
 ## 요구사항
 
 [BepInEx 6 (IL2CPP)](https://docs.bepinex.dev/master/articles/user_guide/installation/unity_il2cpp.html)
@@ -15,15 +33,6 @@ Steam판 **태고의 달인 쿵딱! 원더풀 페스티벌**용 니지이로 배
 
 설정 파일은 `BepInEx/config/com.RF.NijiiroScore.cfg`에 생성. 새 설정 파일이 없고 이전 설정 파일이 한 개 있으면 기존 설정을 가져옴.
 
-
-## v1.0.1 변경 사항
-
-### 기능 추가
-- 곡 선택창에서, 난이도별 니지이로 최고기록의 스코어 랭크 아이콘을 왕관 아래에 표시.
-
-### 버그 수정
-- 연주 중 스코어 랭크 아이콘이 일시정지 메뉴 위에 표시되던 문제 수정. 일시정지 중에는 랭크 애니메이션도 정지.
-- 왕관을 획득한 결과 화면에서 스코어 랭크 아이콘의 크기와 투명도가 왕관 등장 애니메이션에 맞춰 변하도록 수정.
 
 ## 인게임 구현
 
@@ -101,10 +110,10 @@ Steam판 **태고의 달인 쿵딱! 원더풀 페스티벌**용 니지이로 배
 저장소 루트에서 PowerShell과 .NET 6 SDK 사용. `GameDir`에 `BepInEx/core`와 `BepInEx/interop`가 있는 게임 설치 경로를 지정.
 
 ```powershell
-.\Build.ps1 -GameDir 'C:\path\to\Taiko no Tatsujin Rhythm Festival' -Version 1.0.1
+.\Build.ps1 -GameDir 'C:\path\to\Taiko no Tatsujin Rhythm Festival' -Version 1.0.2
 ```
 
-위 명령의 결과물은 `builds/v1.0.1/NijiiroScoreMod-v1.0.1.dll`에 저장. `-Version`을 생략하면 새 체크아웃에서는 `src/NijiiroScoreMod.csproj`의 버전을 사용. 보관된 최신 빌드가 그 버전 이상이면 빌드의 패치 번호를 올려 저장. 필요한 UI 이미지는 소스에 포함되며, 게임 및 BepInEx 어셈블리는 로컬 설치본을 참조.
+위 명령의 결과물은 `builds/v1.0.2/NijiiroScoreMod-v1.0.2.dll`에 저장. `-Version`을 생략하면 새 체크아웃에서는 `src/NijiiroScoreMod.csproj`의 버전을 사용. 보관된 최신 빌드가 그 버전 이상이면 빌드의 패치 번호를 올려 저장. 필요한 UI 이미지는 소스에 포함되며, 게임 및 BepInEx 어셈블리는 로컬 설치본을 참조.
 
 ## 저장소 구조
 

@@ -774,15 +774,14 @@ public sealed class Plugin : BasePlugin
     [HarmonyPatch(typeof(ResultPlayer), nameof(ResultPlayer.SkipDispResult))]
     private static class SkippedResult
     {
+        [HarmonyPriority(Priority.First)]
         private static void Postfix(ResultPlayer __instance)
         {
             if (instance.ResultFor(__instance) is not { } completed)
                 return;
-            string score = completed.Score.ToString(System.Globalization.CultureInfo.InvariantCulture);
-            if (__instance.textScore is { } scoreText)
-                scoreText.text = score;
-            if (__instance.uiTextScore is { } uiText)
-                uiText.text = score;
+            // Reuse RF's score-digit renderer in skip mode. The score text fields
+            // may be localized labels and must not be overwritten with digits.
+            __instance.DisplayScore(completed.Score, true);
         }
     }
 

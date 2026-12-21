@@ -4,6 +4,22 @@
 
 Nijiiro-style scoring for the Steam version of **Taiko no Tatsujin: Rhythm Festival**.
 
+# Patch Note
+
+## v1.0.2
+
+### Bug fix
+- Fixed the results screen showing the score twice after skipping the results animation. The localized Score label is now preserved and the Nijiiro score is displayed using the game's native score renderer.
+
+## v1.0.1
+
+### New feature
+- The selected song card now shows each difficulty's best Nijiiro score rank icon below the crown icon.
+
+### Bug fix
+- Fixed gameplay rank icons appearing over the pause menu. Rank animations pause with the game.
+- Fixed the results rank icon's reveal animation so it scales and fades with the crown on runs that award one.
+
 ## Requirements
 
 [BepInEx 6 (IL2CPP)](https://docs.bepinex.dev/master/articles/user_guide/installation/unity_il2cpp.html)
@@ -15,14 +31,6 @@ Nijiiro-style scoring for the Steam version of **Taiko no Tatsujin: Rhythm Festi
 
 The mod creates `BepInEx/config/com.RF.NijiiroScore.cfg`. On first launch, it imports settings if the new config is missing and exactly one older config is found.
 
-## What's new in v1.0.1
-
-### New feature
-- The selected song card now shows each difficulty's best Nijiiro score rank icon below the crown icon.
-
-### Bug fix
-- Fixed gameplay rank icons appearing over the pause menu. Rank animations pause with the game.
-- Fixed the results rank icon's reveal animation so it scales and fades with the crown on runs that award one.
 
 ## In-game behavior
 
@@ -98,10 +106,10 @@ For each Nijiiro option you enable below, set the corresponding `[General]` opti
 From the repository root, use PowerShell and the .NET 6 SDK. Point `GameDir` at a local game installation containing `BepInEx/core` and `BepInEx/interop`.
 
 ```powershell
-.\Build.ps1 -GameDir 'C:\path\to\Taiko no Tatsujin Rhythm Festival' -Version 1.0.1
+.\Build.ps1 -GameDir 'C:\path\to\Taiko no Tatsujin Rhythm Festival' -Version 1.0.2
 ```
 
-The command above saves `builds/v1.0.1/NijiiroScoreMod-v1.0.1.dll`. If `-Version` is omitted, a fresh checkout uses the version in `src/NijiiroScoreMod.csproj`. If the latest archived build is at that version or newer, the script increments its patch version. The source includes the required UI images and references game and BepInEx assemblies from the local installation.
+The command above saves `builds/v1.0.2/NijiiroScoreMod-v1.0.2.dll`. If `-Version` is omitted, a fresh checkout uses the version in `src/NijiiroScoreMod.csproj`. If the latest archived build is at that version or newer, the script increments its patch version. The source includes the required UI images and references game and BepInEx assemblies from the local installation.
 
 ## Repository layout
 
